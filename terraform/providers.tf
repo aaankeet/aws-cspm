@@ -20,4 +20,4 @@ provider "aws" {
   }
 }
 
-data "aws-caller-identity" "current" {}
+data "aws_caller_identity" "current" {}
