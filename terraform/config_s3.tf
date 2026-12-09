@@ -28,11 +28,11 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "s3_sse" {
 
 data "aws_iam_policy_document" "config_bucket_policy" {
   statement {
-    sid = "AWSConfigBucketPermissionCheck"
+    sid    = "AWSConfigBucketPermissionCheck"
     effect = "Allow"
 
     principals {
-      type = "Service"
+      type        = "Service"
       identifiers = ["config.amazonaws.com"]
     }
 
@@ -44,24 +44,24 @@ data "aws_iam_policy_document" "config_bucket_policy" {
     resources = [aws_s3_bucket.s3_config_bucket.arn]
 
     condition {
-      test = "StringEquals"
+      test     = "StringEquals"
       variable = "aws:SourceAccount"
-      values = [data.aws_caller_identity.current.account_id]
+      values   = [data.aws_caller_identity.current.account_id]
     }
 
     condition {
-      test = "ArnLike"
+      test     = "ArnLike"
       variable = "aws:SourceArn"
-      values = ["arn:aws:config:${var.region}:${data.aws_caller_identity.current.accound_id}:*"]
+      values   = ["arn:aws:config:${var.region}:${data.aws_caller_identity.current.account_id}:*"]
     }
   }
 
   statement {
-    sid = "AWSConfigBucketDelivery"
+    sid    = "AWSConfigBucketDelivery"
     effect = "Allow"
 
     principals {
-      type = "Service"
+      type        = "Service"
       identifiers = ["config.amazonaws.com"]
     }
 
@@ -74,21 +74,21 @@ data "aws_iam_policy_document" "config_bucket_policy" {
     ]
 
     condition {
-      test = "StringEquals"
+      test     = "StringEquals"
       variable = "s3:x-amz-acl"
-      values = ["bucket-owner-full-control"]
+      values   = ["bucket-owner-full-control"]
     }
 
     condition {
-      test = "StringEquals"
+      test     = "StringEquals"
       variable = "aws:SourceAccount"
-      values = ["${data.aws_caller_identity.current.account_id}"]
+      values   = ["${data.aws_caller_identity.current.account_id}"]
     }
 
     condition {
-      test = "ArnLike"
+      test     = "ArnLike"
       variable = "aws:SourceArn"
-      values = ["arn:aws:config:${var.region}:${data.aws_caller_identity.current.account_id}:*"]
+      values   = ["arn:aws:config:${var.region}:${data.aws_caller_identity.current.account_id}:*"]
     }
   }
 }
@@ -97,5 +97,5 @@ resource "aws_s3_bucket_policy" "config_bucket_policy" {
   bucket = aws_s3_bucket.s3_config_bucket.bucket
   policy = data.aws_iam_policy_document.config_bucket_policy.json
 
-  depends_on = [ aws_s3_bucket_public_access_block.this ]
+  depends_on = [aws_s3_bucket_public_access_block.this]
 }
