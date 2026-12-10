@@ -1,0 +1,24 @@
+output "config_bucket_name" {
+  description = "S3 bucket used by AWS Config"
+  value       = aws_s3_bucket.s3_config_bucket.bucket
+}
+
+output "config_role_arn" {
+  description = "AWS Config service IAM role"
+  value       = aws_iam_role.config_role.arn
+}
+
+output "config_recorder_name" {
+  description = "AWS Config recorder name"
+  value       = aws_config_configuration_recorder.recorder.name
+}
+
+output "aws_region" {
+  description = "Deployment Region"
+  value       = var.region
+}
+
+output "aws_account_id" {
+  description = "AWS account ID"
+  value       = data.aws_caller_identity.current.account_id
+}
