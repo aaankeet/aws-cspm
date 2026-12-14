@@ -1,7 +1,10 @@
 # Deploy AWS Config
 resource "aws_config_configuration_recorder" "recorder" {
-  name     = "${var.project_name}-config-recorder"
-  role_arn = aws_iam_role.config_role.arn
+  name = "${var.project_name}-config-recorder"
+  # role_arn = aws_iam_role.config_role.arn
+
+  # AWS Config Service Linked-Role ARN
+  role_arn = data.aws_iam_role.config_service_linked.arn
 
   recording_group {
     all_supported                 = true

@@ -9,6 +9,11 @@ data "aws_iam_policy_document" "config_assume_role" {
     actions = ["sts:AssumeRole"]
   }
 }
+# AWSServiceRoleForConfig is required by SecurityHubCSPM
+# It is managed by AWS so no need to attach customer-managed role policy.
+data "aws_iam_role" "config_service_linked" {
+  name = "AWSServiceRoleForConfig"
+}
 
 resource "aws_iam_role" "config_role" {
   name               = "${var.project_name}-config-role"
