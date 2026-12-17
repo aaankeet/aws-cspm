@@ -22,3 +22,13 @@ output "aws_account_id" {
   description = "AWS account ID"
   value       = data.aws_caller_identity.current.account_id
 }
+
+output "s3_bpa_automation_role_arn" {
+  description = "IAM role assumed by the S3 BPA remediation runbook."
+  value       = aws_iam_role.s3_bpa_automation.arn
+}
+
+output "s3_bpa_remediation_document_name" {
+  description = "Custom SSM Automation document name."
+  value       = aws_ssm_document.s3_bpa_remediation.name
+}
