@@ -32,3 +32,8 @@ output "s3_bpa_remediation_document_name" {
   description = "Custom SSM Automation document name."
   value       = aws_ssm_document.s3_bpa_remediation.name
 }
+
+output "comformance_pack_name" {
+  description = "Custom Conformance Pack name"
+  value = aws_config_conformance_pack.security_baseline.name
+}
